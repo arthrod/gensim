@@ -28,6 +28,7 @@ import gensim.models._fasttext_bin
 from gensim.models.fasttext_inner import compute_ngrams, compute_ngrams_bytes, ft_hash_bytes
 
 import gensim.models.fasttext
+from security import safe_command
 
 try:
     from ot import emd2  # noqa:F401
@@ -1704,8 +1705,7 @@ def _read_wordvectors_using_fasttext(fasttext_fname, words):
         return np.array([float(s) for s in line.split()[1:]], dtype=np.float32)
 
     cmd = [FT_CMD, "print-word-vectors", fasttext_fname]
-    process = subprocess.Popen(
-        cmd, stdin=subprocess.PIPE,
+    process = safe_command.run(subprocess.Popen, cmd, stdin=subprocess.PIPE,
         stdout=subprocess.PIPE)
     words_str = '\n'.join(words)
     out, _ = process.communicate(input=words_str.encode("utf-8"))
