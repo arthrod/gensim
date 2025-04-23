@@ -6,8 +6,7 @@
 """Print available wheels for a particular Python package."""
 import re
 import sys
-
-import requests
+from security import safe_requests
 
 def to_int(value):
     value = ''.join((x for x in value if x.isdigit()))
@@ -23,7 +22,7 @@ def to_tuple(version):
 
 def main():
     project = sys.argv[1]
-    json = requests.get('https://pypi.org/pypi/%s/json' % project).json()
+    json = safe_requests.get('https://pypi.org/pypi/%s/json' % project).json()
     for version in sorted(json['releases'], key=to_tuple):
         print(version)
         wheel_packages = [

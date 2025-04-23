@@ -5,6 +5,7 @@ import os.path
 import sys
 
 import requests
+from security import safe_requests
 
 
 URL = 'https://api.github.com/repos/RaRe-Technologies/gensim'
@@ -21,7 +22,7 @@ def summarize_prs(since_version):
 
     published_at = releases[0]['published_at']
 
-    pulls = requests.get(URL + '/pulls', params={'state': 'closed'}).json()
+    pulls = safe_requests.get(URL + '/pulls', params={'state': 'closed'}).json()
     for pr in pulls:
         merged_at = pr['merged_at']
         if merged_at is None or merged_at < published_at:
