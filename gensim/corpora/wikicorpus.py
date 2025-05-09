@@ -22,14 +22,13 @@ import multiprocessing
 import re
 import signal
 from pickle import PicklingError
-# LXML isn't faster, so let's go with the built-in solution
-from xml.etree.ElementTree import iterparse
 
 
 from gensim import utils
 # cannot import whole gensim.corpora, because that imports wikicorpus...
 from gensim.corpora.dictionary import Dictionary
 from gensim.corpora.textcorpus import TextCorpus
+import defusedxml.ElementTree
 
 
 logger = logging.getLogger(__name__)
@@ -403,7 +402,7 @@ def extract_pages(f, filter_namespaces=False, filter_articles=None):
         Title, text and page id.
 
     """
-    elems = (elem for _, elem in iterparse(f, events=("end",)))
+    elems = (elem for _, elem in defusedxml.ElementTree.iterparse(f, events=("end",)))
 
     # We can't rely on the namespace for database dumps, since it's changed
     # it every time a small modification to the format is made. So, determine
