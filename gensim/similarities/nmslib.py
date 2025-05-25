@@ -80,6 +80,8 @@ from __future__ import absolute_import
 import pickle as _pickle
 
 from smart_open import open
+import fickling
+
 try:
     import nmslib
 except ImportError:
@@ -176,7 +178,7 @@ class NmslibIndexer():
         """
         fname_dict = fname + '.d'
         with open(fname_dict, 'rb') as f:
-            d = _pickle.load(f)
+            d = fickling.load(f)
         index_params = d['index_params']
         query_time_params = d['query_time_params']
         nmslib_instance = cls(model=None, index_params=index_params, query_time_params=query_time_params)

@@ -36,6 +36,7 @@ import scipy.sparse
 from smart_open import open
 
 from gensim import __version__ as gensim_version
+import fickling
 
 logger = logging.getLogger(__name__)
 
@@ -1457,7 +1458,7 @@ def unpickle(fname):
 
     """
     with open(fname, 'rb') as f:
-        return _pickle.load(f, encoding='latin1')  # needed because loading from S3 doesn't support readline()
+        return fickling.load(f, encoding='latin1')  # needed because loading from S3 doesn't support readline()
 
 
 def revdict(d):
