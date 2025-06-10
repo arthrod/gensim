@@ -348,7 +348,7 @@ from smart_open import open
 # The next lines have a key (a string) followed by its vector.
 with open('/tmp/vectors.txt', encoding='utf8') as myfile:
     for i in range(3):
-        print(myfile.readline().strip())
+        print(myfile.readline(5_000_000).strip())
 
 # To import a word2vec text model
 wv = KeyedVectors.load_word2vec_format('/tmp/vectors.txt', binary=False)
