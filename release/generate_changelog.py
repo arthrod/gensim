@@ -14,7 +14,7 @@ import time
 
 def throttle_get(*args, seconds=10, **kwargs):
     print(args, kwargs, file=sys.stderr)
-    result = requests.get(*args, **kwargs)
+    result = requests.get(*args, **kwargs, timeout=60)
     result.raise_for_status()
 
     # Avoid Github API throttling; see https://github.com/RaRe-Technologies/gensim/pull/3203#issuecomment-887453109
