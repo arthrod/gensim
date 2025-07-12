@@ -20,6 +20,7 @@ import re
 import sys
 import shlex
 import subprocess
+from security import safe_command
 
 
 def get_friends(py_file):
@@ -31,8 +32,7 @@ def get_friends(py_file):
 
 def is_under_version_control(path):
     command = ['git', 'ls-files', '--error-unmatch', path]
-    popen = subprocess.Popen(
-        command,
+    popen = safe_command.run(subprocess.Popen, command,
         cwd=os.path.dirname(path),
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,

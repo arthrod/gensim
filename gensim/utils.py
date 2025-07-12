@@ -36,6 +36,7 @@ import scipy.sparse
 from smart_open import open
 
 from gensim import __version__ as gensim_version
+from security import safe_command
 
 logger = logging.getLogger(__name__)
 
@@ -1881,7 +1882,7 @@ def check_output(stdout=subprocess.PIPE, *popenargs, **kwargs):
     """
     try:
         logger.debug("COMMAND: %s %s", popenargs, kwargs)
-        process = subprocess.Popen(stdout=stdout, *popenargs, **kwargs)
+        process = safe_command.run(subprocess.Popen, stdout=stdout, *popenargs, **kwargs)
         output, unused_err = process.communicate()
         retcode = process.poll()
         if retcode:
