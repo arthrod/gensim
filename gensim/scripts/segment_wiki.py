@@ -66,6 +66,7 @@ from functools import partial
 
 from gensim.corpora.wikicorpus import IGNORED_NAMESPACES, WikiCorpus, filter_wiki, find_interlinks, get_namespace, utils
 import gensim.utils
+import defusedxml.ElementTree
 
 logger = logging.getLogger(__name__)
 
@@ -183,7 +184,7 @@ def extract_page_xmls(f):
         XML strings for page tags.
 
     """
-    elems = (elem for _, elem in ElementTree.iterparse(f, events=("end",)))
+    elems = (elem for _, elem in defusedxml.ElementTree.iterparse(f, events=("end",)))
 
     elem = next(elems)
     namespace = get_namespace(elem.tag)
@@ -221,7 +222,7 @@ def segment(page_xml, include_interlinks=False):
         (Optionally) [(interlink_article, interlink_text), ...]).
 
     """
-    elem = ElementTree.fromstring(page_xml)
+    elem = defusedxml.ElementTree.fromstring(page_xml)
     filter_namespaces = ('0',)
     namespace = get_namespace(elem.tag)
     ns_mapping = {"ns": namespace}
