@@ -25,6 +25,8 @@ import xml.sax  # for parsing arxmliv articles
 from gensim import utils
 
 import sys
+import defusedxml.sax
+
 if sys.version_info[0] >= 3:
     unicode = str
 
@@ -344,7 +346,7 @@ class ArxmlivSource(ArticleSource):
         a dollar sign prefix and suffix.
         """
         handler = ArxmlivSource.ArxmlivContentHandler()
-        xml.sax.parseString(content, handler, ArxmlivSource.ArxmlivErrorHandler())
+        defusedxml.sax.parseString(content, handler, ArxmlivSource.ArxmlivErrorHandler())
         return handler.tokens
 
     def normalizeWord(self, word):
